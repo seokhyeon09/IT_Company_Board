@@ -6,13 +6,17 @@
         <field name="name">it.helpdesk.ticket.list</field>
         <field name="model">it.helpdesk.ticket</field>
         <field name="arch" type="xml">
-            <list string="문의 목록" decoration-muted="status in ('closed', 'canceled')" class="container">
+            <list string="문의 목록" decoration-muted="status in ('closed', 'canceled')" decoration-danger="is_overdue" class="container">
                 <field
                     name="is_officer"
                     column_invisible="1"
                 />
                 <field
                     name="is_author"
+                    column_invisible="1"
+                />
+                <field
+                    name="is_overdue"
                     column_invisible="1"
                 />
                 <field name="status" 
@@ -35,7 +39,8 @@
                     width="130px"
                     decoration-muted="assignee_name == '배정 대기'"
                     decoration-success="assignee_name != '배정 대기'"/>
-                <field name="create_date" string="접수일시" width="160px"/>
+                <field name="create_date" string="접수 일시" width="160px"/>
+                <field name="deadline" string="처리 기한" width="160px"/>
             </list>
         </field>
     </record>
@@ -148,7 +153,7 @@
                         class="btn-secondary"
                         invisible = "status not in ('closed', 'canceled') or not is_officer"
                     />
-
+                    
                     <field name="status"
                     widget="statusbar"
                     statusbar_visible="submitted,assigned,in_progress,pending,resolved,closed"/>
